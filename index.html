@@ -32,7 +32,6 @@
       font-family: 'Rajdhani', sans-serif;
       color: #ffffff;
       background-color: var(--carbon-dark);
-      /* Carbon fiber texture + dark blood-red ambient glow */
       background-image:
         radial-gradient(circle at 50% 0%, rgba(180, 0, 0, 0.28) 0%, transparent 55%),
         radial-gradient(circle at 50% 100%, rgba(139, 0, 0, 0.22) 0%, transparent 55%),
@@ -65,7 +64,6 @@
       overflow: hidden;
     }
 
-    /* Subtle top fiery accent line */
     .card::before {
       content: "";
       position: absolute;
@@ -78,7 +76,6 @@
       box-shadow: 0 0 18px rgba(255, 30, 30, 0.85);
     }
 
-    /* Corner metallic red accents */
     .card::after {
       content: "";
       position: absolute;
@@ -90,7 +87,7 @@
     }
 
     .header {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .brand-name {
@@ -149,6 +146,136 @@
       letter-spacing: 1px;
       font-size: 1.02rem;
       filter: drop-shadow(0 0 6px rgba(255, 85, 0, 0.4));
+    }
+
+    /* Metallic Iron + Glossy Carbon Fiber Contact Box */
+    .contact-section {
+      margin-bottom: 22px;
+    }
+
+    .contact-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8d0db 45%, #7d8694 75%, #e2e8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95));
+    }
+
+    .metallic-frame {
+      display: block;
+      text-decoration: none;
+      padding: 3px;
+      border-radius: 15px;
+      /* Shiny brushed steel / iron outer frame */
+      background: linear-gradient(
+        135deg,
+        #f8fafc 0%,
+        #94a3b8 18%,
+        #334155 38%,
+        #e2e8f0 52%,
+        #64748b 72%,
+        #cbd5e1 88%,
+        #475569 100%
+      );
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.78),
+        0 0 16px rgba(203, 213, 225, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .metallic-frame:hover,
+    .metallic-frame:focus-visible {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(226, 232, 240, 0.35),
+        0 0 14px rgba(255, 30, 30, 0.25);
+      outline: none;
+    }
+
+    .metallic-frame:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .carbon-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      /* Glossy Carbon Fiber Texture */
+      background-color: #111216;
+      background-image:
+        linear-gradient(27deg, #16171c 4px, transparent 4px) 0 4px,
+        linear-gradient(207deg, #16171c 4px, transparent 4px) 8px 0px,
+        linear-gradient(27deg, #24262e 4px, transparent 4px) 0px 8px,
+        linear-gradient(207deg, #24262e 4px, transparent 4px) 8px 4px,
+        linear-gradient(90deg, #1b1d24 8px, transparent 8px),
+        linear-gradient(#1f2129 25%, #15161b 25%, #15161b 50%, transparent 50%, transparent 75%, #282b34 75%, #282b34);
+      background-size: 16px 16px;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Glossy specular reflection sheen over carbon fiber */
+    .carbon-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        rgba(255, 255, 255, 0.0) 48%,
+        rgba(255, 255, 255, 0.05) 68%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Top razor glass shine */
+    .carbon-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    .phone-icon {
+      position: relative;
+      z-index: 1;
+      width: 22px;
+      height: 22px;
+      fill: url(#steelGrad);
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95));
+      flex-shrink: 0;
+    }
+
+    .phone-number {
+      position: relative;
+      z-index: 1;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 36%, #94a3b8 62%, #f8fafc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
     }
 
     .links-container {
@@ -311,6 +438,27 @@
         <span class="emoji">🔥☠️</span>
       </p>
     </header>
+
+    <!-- For Contact Metallic Carbon Fiber Box -->
+    <section class="contact-section" aria-label="Direct Contact">
+      <p class="contact-label">For Contact</p>
+      <a class="metallic-frame" href="tel:01067300145" aria-label="Call 01067300145">
+        <div class="carbon-inner">
+          <svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="steelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#cbd5e1"/>
+                <stop offset="70%" stop-color="#64748b"/>
+                <stop offset="100%" stop-color="#f1f5f9"/>
+              </linearGradient>
+            </defs>
+            <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span class="phone-number">01067300145</span>
+        </div>
+      </a>
+    </section>
 
     <section class="links-container" aria-label="Social Media Links">
       <!-- YouTube -->
